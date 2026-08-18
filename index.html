@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AltasUI | Login</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --white:#ffffff;
+    --muted:#b9b5c4;
+    --pink:#c30061;
+    --purple:#73178d;
+    --blue:#5c7ff1;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+    font-family:Arial, Helvetica, sans-serif;
+    color:white;
+
+    background:
+        radial-gradient(circle at 15% 85%, rgba(211,0,105,.40), transparent 35%),
+        radial-gradient(circle at 85% 85%, rgba(77,116,244,.42), transparent 38%),
+        radial-gradient(circle at 50% 5%, rgba(132,22,75,.30), transparent 40%),
+        linear-gradient(135deg,#21132e,#35142c,#12152f);
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.background{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.orb{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(70px);
+    opacity:.45;
+}
+
+.orb.one{
+    width:350px;
+    height:350px;
+    background:#cf075f;
+    left:-130px;
+    bottom:-150px;
+    animation:floatOne 9s ease-in-out infinite;
+}
+
+.orb.two{
+    width:400px;
+    height:400px;
+    background:#5079ef;
+    right:-170px;
+    bottom:-160px;
+    animation:floatTwo 10s ease-in-out infinite;
+}
+
+.orb.three{
+    width:250px;
+    height:250px;
+    background:#7c258e;
+    top:-120px;
+    left:45%;
+    animation:floatThree 8s ease-in-out infinite;
+}
+
+@keyframes floatOne{
+    0%,100%{transform:translate(0,0)}
+    50%{transform:translate(90px,-50px)}
+}
+
+@keyframes floatTwo{
+    0%,100%{transform:translate(0,0)}
+    50%{transform:translate(-80px,-70px)}
+}
+
+@keyframes floatThree{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(80px)}
+}
+
+/* PARTICLES */
+
+.particles span{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:rgba(255,255,255,.5);
+    border-radius:50%;
+    animation:particleMove linear infinite;
+}
+
+.particles span:nth-child(1){
+    left:10%;
+    top:20%;
+    animation-duration:8s;
+}
+.particles span:nth-child(2){
+    left:20%;
+    top:70%;
+    animation-duration:12s;
+}
+.particles span:nth-child(3){
+    left:80%;
+    top:30%;
+    animation-duration:9s;
+}
+.particles span:nth-child(4){
+    left:90%;
+    top:70%;
+    animation-duration:11s;
+}
+.particles span:nth-child(5){
+    left:45%;
+    top:15%;
+    animation-duration:10s;
+}
+.particles span:nth-child(6){
+    left:65%;
+    top:80%;
+    animation-duration:13s;
+}
+
+@keyframes particleMove{
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:.1;
+    }
+    50%{
+        opacity:.8;
+    }
+    100%{
+        transform:translateY(-180px) scale(1.7);
+        opacity:0;
+    }
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.wrapper{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    z-index:2;
+    padding:25px;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.auth-card{
+    position:relative;
+    width:430px;
+    min-height:570px;
+
+    border-radius:32px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.14),
+            rgba(255,255,255,.035)
+        );
+
+    border:1px solid rgba(255,255,255,.14);
+
+    box-shadow:
+        0 35px 90px rgba(0,0,0,.45),
+        inset 0 1px rgba(255,255,255,.10);
+
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+
+    overflow:hidden;
+
+    animation:cardAppear .9s cubic-bezier(.16,1,.3,1);
+}
+
+@keyframes cardAppear{
+    from{
+        opacity:0;
+        transform:translateY(50px) scale(.92);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+/* moving glow inside card */
+
+.auth-card::before{
+    content:"";
+    position:absolute;
+    width:250px;
+    height:250px;
+    border-radius:50%;
+    background:rgba(194,0,92,.18);
+    filter:blur(60px);
+    top:-130px;
+    left:-100px;
+    animation:cardGlow 7s ease-in-out infinite;
+}
+
+.auth-card::after{
+    content:"";
+    position:absolute;
+    width:260px;
+    height:260px;
+    border-radius:50%;
+    background:rgba(75,116,242,.18);
+    filter:blur(70px);
+    right:-130px;
+    bottom:-140px;
+    animation:cardGlow2 8s ease-in-out infinite;
+}
+
+@keyframes cardGlow{
+    0%,100%{
+        transform:translate(0,0);
+    }
+    50%{
+        transform:translate(120px,100px);
+    }
+}
+
+@keyframes cardGlow2{
+    0%,100%{
+        transform:translate(0,0);
+    }
+    50%{
+        transform:translate(-90px,-100px);
+    }
+}
+
+/* =========================
+   BRAND
+========================= */
+
+.brand{
+    position:absolute;
+    top:22px;
+    left:27px;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    z-index:5;
+}
+
+.logo{
+    width:35px;
+    height:35px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:9px;
+
+    font-size:11px;
+    font-weight:900;
+
+    background:
+        linear-gradient(
+            135deg,
+            #d20867,
+            #771a91,
+            #5a79ed
+        );
+
+    box-shadow:
+        0 7px 20px rgba(175,0,92,.35);
+}
+
+.brand-text{
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+}
+
+.brand-text strong{
+    font-size:13px;
+    letter-spacing:1px;
+}
+
+.brand-text small{
+    font-size:7px;
+    color:#aaa4b3;
+    letter-spacing:1.5px;
+}
+
+/* =========================
+   FORM CONTAINER
+========================= */
+
+.forms{
+    position:relative;
+    width:200%;
+    display:flex;
+
+    transition:
+        transform .65s cubic-bezier(.77,0,.18,1);
+}
+
+.panel{
+    width:50%;
+    min-width:50%;
+    padding:70px 55px 30px;
+}
+
+/* REGISTER ACTIVE */
+
+.forms.register-active{
+    transform:translateX(-50%);
+}
+
+/* =========================
+   AVATAR
+========================= */
+
+.avatar{
+    width:110px;
+    height:110px;
+
+    margin:0 auto 18px;
+
+    padding:12px;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(210,0,91,.42),
+            rgba(93,118,239,.40)
+        );
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.20),
+        0 0 0 1px rgba(255,255,255,.06);
+
+    animation:avatarFloat 4s ease-in-out infinite;
+}
+
+@keyframes avatarFloat{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-7px);
+    }
+}
+
+.avatar svg{
+    width:100%;
+    height:100%;
+    fill:rgba(255,255,255,.13);
+    stroke:rgba(255,255,255,.85);
+    stroke-width:2;
+}
+
+.avatar .person{
+    fill:rgba(255,255,255,.72);
+    stroke:none;
+}
+
+/* =========================
+   HEADING
+========================= */
+
+.heading{
+    text-align:center;
+}
+
+.heading .small{
+    font-size:9px;
+    letter-spacing:2px;
+    color:#b9aaff;
+    font-weight:bold;
+}
+
+.heading h1{
+    margin-top:7px;
+    font-size:25px;
+    letter-spacing:1px;
+}
+
+.heading p{
+    margin-top:7px;
+    color:#aaa5b4;
+    font-size:10px;
+}
+
+.heading p b{
+    color:#d4c9ff;
+}
+
+/* =========================
+   INPUT
+========================= */
+
+.form{
+    margin-top:28px;
+}
+
+.input{
+    height:54px;
+
+    display:flex;
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:14px;
+
+    border-bottom:
+        1px solid rgba(255,255,255,.38);
+
+    transition:.3s;
+}
+
+.input:focus-within{
+    border-bottom-color:#a897ff;
+
+    box-shadow:
+        0 9px 20px -20px #a897ff;
+}
+
+.input-icon{
+    width:18px;
+    font-size:14px;
+}
+
+.input input{
+    width:100%;
+    height:100%;
+
+    border:0;
+    outline:none;
+
+    background:transparent;
+
+    color:white;
+
+    font-size:13px;
+}
+
+.input input::placeholder{
+    color:#ddd8e2;
+}
+
+.show{
+    border:0;
+    background:none;
+
+    color:#aaa3b4;
+
+    font-size:8px;
+    letter-spacing:1px;
+
+    cursor:pointer;
+}
+
+/* =========================
+   OPTIONS
+========================= */
+
+.options{
+    margin:
+        16px 2px
+        27px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    font-size:10px;
+}
+
+.remember{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    color:#b9b3c0;
+}
+
+.remember input{
+    display:none;
+}
+
+.check{
+    width:13px;
+    height:13px;
+
+    border-radius:3px;
+
+    border:1px solid #99929f;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.remember input:checked + .check{
+    background:#272332;
+}
+
+.remember input:checked + .check::after{
+    content:"✓";
+    font-size:9px;
+}
+
+.options a{
+    color:#b9b1c5;
+    text-decoration:none;
+    font-style:italic;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.main-btn{
+    width:100%;
+    height:51px;
+
+    border:0;
+    border-radius:14px;
+
+    color:white;
+
+    font-size:12px;
+    font-weight:bold;
+
+    letter-spacing:1.5px;
+
+    cursor:pointer;
+
+    background:
+        linear-gradient(
+            100deg,
+            #78002f,
+            #72156e,
+            #5879eb
+        );
+
+    box-shadow:
+        0 14px 30px rgba(52,20,117,.30);
+
+    transition:.3s;
+}
+
+.main-btn:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 18px 35px rgba(52,20,117,.45);
+}
+
+.main-btn:active{
+    transform:scale(.98);
+}
+
+/* =========================
+   SWITCH
+========================= */
+
+.switch{
+    margin-top:22px;
+
+    text-align:center;
+
+    font-size:10px;
+
+    color:#777180;
+}
+
+.switch button{
+    border:0;
+    background:none;
+
+    color:#bcb1ff;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    margin-left:4px;
+}
+
+/* =========================
+   SECURITY
+========================= */
+
+.security{
+    margin-top:20px;
+
+    padding-top:15px;
+
+    border-top:
+        1px solid rgba(255,255,255,.07);
+
+    text-align:center;
+
+    font-size:8px;
+
+    color:#686372;
+
+    letter-spacing:.7px;
+}
+
+/* =========================
+   REGISTER
+========================= */
+
+.register-panel .form{
+    margin-top:22px;
+}
+
+.register-panel .options{
+    margin-bottom:22px;
+}
+
+.terms{
+    color:#817b89;
+    font-size:9px;
+    line-height:1.5;
+    margin-bottom:20px;
+}
+
+.terms a{
+    color:#bcb2ff;
+    text-decoration:none;
+}
+
+/* =========================
+   TOAST
+========================= */
+
+.toast{
+    position:fixed;
+
+    left:50%;
+    bottom:25px;
+
+    transform:
+        translate(-50%,30px);
+
+    opacity:0;
+
+    padding:12px 18px;
+
+    border-radius:11px;
+
+    background:rgba(16,14,25,.94);
+
+    border:
+        1px solid rgba(255,255,255,.12);
+
+    color:white;
+
+    font-size:11px;
+
+    transition:.3s;
+
+    z-index:20;
+}
+
+.toast.show{
+    opacity:1;
+
+    transform:
+        translate(-50%,0);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:520px){
+
+    body{
+        overflow:auto;
+    }
+
+    .wrapper{
+        padding:35px 15px;
+    }
+
+    .auth-card{
+        width:100%;
+        max-width:410px;
+        min-height:570px;
+    }
+
+    .panel{
+        padding-left:38px;
+        padding-right:38px;
+    }
+
+    .brand{
+        left:20px;
+    }
+}
+
+@media(max-width:380px){
+
+    .panel{
+        padding-left:27px;
+        padding-right:27px;
+    }
+
+    .heading h1{
+        font-size:21px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="background">
+
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="orb three"></div>
+
+    <div class="particles">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+</div>
+
+
+<div class="wrapper">
+
+    <div class="auth-card">
+
+        <!-- BRAND -->
+        <div class="brand">
+
+            <div class="logo">
+                AU
+            </div>
+
+            <div class="brand-text">
+
+                <strong>ALTASUI</strong>
+
+                <small>
+                    PREMIUM USER INTERFACE
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- FORM SLIDER -->
+        <div class="forms" id="forms">
+
+            <!-- ================= LOGIN ================= -->
+
+            <section class="panel login-panel">
+
+                <div class="avatar">
+
+                    <svg viewBox="0 0 100 100">
+
+                        <circle cx="50" cy="50" r="48"/>
+
+                        <circle
+                            class="person"
+                            cx="50"
+                            cy="37"
+                            r="15"
+                        />
+
+                        <path
+                            class="person"
+                            d="M22 81c4-18 16-27 28-27s24 9 28 27"
+                        />
+
+                    </svg>
+
+                </div>
+
+
+                <div class="heading">
+
+                    <div class="small">
+                        WELCOME BACK
+                    </div>
+
+                    <h1>
+                        Login Account
+                    </h1>
+
+                    <p>
+                        Sign in to continue using
+                        <b>AltasUI</b>.
+                    </p>
+
+                </div>
+
+
+                <form
+                    class="form"
+                    id="loginForm"
+                >
+
+                    <div class="input">
+
+                        <span class="input-icon">
+                            ✉
+                        </span>
+
+                        <input
+                            type="email"
+                            id="loginEmail"
+                            placeholder="Email ID"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input">
+
+                        <span class="input-icon">
+                            🔒
+                        </span>
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show"
+                            onclick="togglePassword('loginPassword',this)"
+                        >
+                            SHOW
+                        </button>
+
+                    </div>
+
+
+                    <div class="options">
+
+                        <label class="remember">
+
+                            <input
+                                type="checkbox"
+                                checked
+                            >
+
+                            <span class="check"></span>
+
+                            Remember me
+
+                        </label>
+
+
+                        <a
+                            href="#"
+                            onclick="forgotPassword(event)"
+                        >
+                            Forgot Password?
+                        </a>
+
+                    </div>
+
+
+                    <button
+                        class="main-btn"
+                        type="submit"
+                    >
+                        LOGIN
+                    </button>
+
+
+                    <div class="switch">
+
+                        Don't have an account?
+
+                        <button
+                            type="button"
+                            onclick="showRegister()"
+                        >
+                            CREATE ACCOUNT
+                        </button>
+
+                    </div>
+
+
+                    <div class="security">
+
+                        🔐 Secure AltasUI Access
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+
+            <!-- ================= REGISTER ================= -->
+
+            <section class="panel register-panel">
+
+                <div class="avatar">
+
+                    <svg viewBox="0 0 100 100">
+
+                        <circle cx="50" cy="50" r="48"/>
+
+                        <circle
+                            class="person"
+                            cx="50"
+                            cy="37"
+                            r="15"
+                        />
+
+                        <path
+                            class="person"
+                            d="M22 81c4-18 16-27 28-27s24 9 28 27"
+                        />
+
+                    </svg>
+
+                </div>
+
+
+                <div class="heading">
+
+                    <div class="small">
+                        JOIN ALTASUI
+                    </div>
+
+                    <h1>
+                        Create Account
+                    </h1>
+
+                    <p>
+                        Create your new
+                        <b>AltasUI</b> account.
+                    </p>
+
+                </div>
+
+
+                <form
+                    class="form"
+                    id="registerForm"
+                >
+
+                    <div class="input">
+
+                        <span class="input-icon">
+                            👤
+                        </span>
+
+                        <input
+                            type="text"
+                            placeholder="Username"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input">
+
+                        <span class="input-icon">
+                            ✉
+                        </span>
+
+                        <input
+                            type="email"
+                            placeholder="Email ID"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="input">
+
+                        <span class="input-icon">
+                            🔒
+                        </span>
+
+                        <input
+                            type="password"
+                            id="registerPassword"
+                            placeholder="Password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show"
+                            onclick="togglePassword('registerPassword',this)"
+                        >
+                            SHOW
+                        </button>
+
+                    </div>
+
+
+                    <div class="terms">
+
+                        By creating an account you agree
+                        to the
+                        <a href="#">
+                            Terms & Conditions
+                        </a>
+                        and
+                        <a href="#">
+                            Privacy Policy
+                        </a>.
+
+                    </div>
+
+
+                    <button
+                        class="main-btn"
+                        type="submit"
+                    >
+                        REGISTER
+                    </button>
+
+
+                    <div class="switch">
+
+                        Already have an account?
+
+                        <button
+                            type="button"
+                            onclick="showLogin()"
+                        >
+                            BACK TO LOGIN
+                        </button>
+
+                    </div>
+
+
+                    <div class="security">
+
+                        🛡 Your information is protected
+
+                    </div>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div
+    class="toast"
+    id="toast"
+></div>
+
+
+<script>
+
+const forms =
+    document.getElementById("forms");
+
+const toast =
+    document.getElementById("toast");
+
+
+/* LOGIN */
+
+function showLogin(){
+
+    forms.classList.remove(
+        "register-active"
+    );
+
+}
+
+
+/* REGISTER */
+
+function showRegister(){
+
+    forms.classList.add(
+        "register-active"
+    );
+
+}
+
+
+/* PASSWORD */
+
+function togglePassword(
+    id,
+    button
+){
+
+    const input =
+        document.getElementById(id);
+
+    if(input.type === "password"){
+
+        input.type = "text";
+
+        button.innerText =
+            "HIDE";
+
+    }else{
+
+        input.type = "password";
+
+        button.innerText =
+            "SHOW";
+
+    }
+
+}
+
+
+/* TOAST */
+
+function notify(message){
+
+    toast.innerText =
+        message;
+
+    toast.classList.add(
+        "show"
+    );
+
+    clearTimeout(
+        window.toastTimer
+    );
+
+    window.toastTimer =
+        setTimeout(
+            () => {
+
+                toast.classList.remove(
+                    "show"
+                );
+
+            },
+            2800
+        );
+
+}
+
+
+/* LOGIN SUBMIT */
+
+document
+.getElementById("loginForm")
+.addEventListener(
+    "submit",
+    function(e){
+
+        e.preventDefault();
+
+        notify(
+            "Login system ready — connect your backend."
+        );
+
+    }
+);
+
+
+/* REGISTER SUBMIT */
+
+document
+.getElementById("registerForm")
+.addEventListener(
+    "submit",
+    function(e){
+
+        e.preventDefault();
+
+        notify(
+            "Registration system ready — connect your database."
+        );
+
+    }
+);
+
+
+/* FORGOT PASSWORD */
+
+function forgotPassword(e){
+
+    e.preventDefault();
+
+    notify(
+        "Password reset page can be connected here."
+    );
+
+}
+
+
+/* KEYBOARD SHORTCUT */
+
+document.addEventListener(
+    "keydown",
+    function(e){
+
+        if(e.key === "Escape"){
+
+            showLogin();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
